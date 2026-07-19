@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nge-Email</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <h1>📧 Nge-Email</h1>
+  <p class="subtitle">Email Otomatis untuk Mendapatkan Intern</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="profil">Profil &amp; Email</button>
+  <button class="tab-btn" data-tab="template">Template Email</button>
+  <button class="tab-btn" data-tab="resume">Resume</button>
+  <button class="tab-btn" data-tab="recruiters">Daftar Recruiter</button>
+  <button class="tab-btn" data-tab="kirim">Kirim Lamaran</button>
+  <button class="tab-btn" data-tab="prefs">Preferensi Lowongan</button>
+</nav>
+
+<main>
+  <section id="tab-profil" class="tab-panel active">
+    <h2>Profil &amp; Pengaturan Email</h2>
+
+    <div class="card">
+      <h3>🔐 Integrasi Google (OAuth)</h3>
+      <p class="hint">Login langsung di halaman Google. Password kamu gak pernah lewat aplikasi ini, dan koneksinya otomatis putus tiap kali aplikasi ditutup.</p>
+      <p>Status Email: <span id="google-status" class="status-badge">Memeriksa...</span></p>
+      <div class="grid">
+        <label>Google Client ID
+          <input type="text" id="google-client-id" placeholder="xxxx.apps.googleusercontent.com" />
+        </label>
+        <label>Google Client Secret
+          <input type="password" id="google-client-secret" placeholder="GOCSPX-..." />
+        </label>
+      </div>
+      <button id="google-connect-btn">🔐 Hubungkan Akun Google</button>
+      <button id="google-disconnect-btn" class="btn-danger" style="display:none">Putuskan Koneksi</button>
+    </div>
+
+    <div class="card">
+      <h3>Profil Pengirim</h3>
+      <p class="hint">Data buat isi &amp; tanda tangan email. Simpan sampai 3 profil (misal buat posisi/gaya lamaran beda-beda), pilih salah satu sebagai aktif.</p>
+      <div id="profiles-list" class="item-list"></div>
+      <p class="hint" id="profiles-full-hint" style="display:none">Maksimal 3 profil. Hapus salah satu dulu buat nambah yang baru.</p>
+
+      <div id="profile-form-wrap">
+        <div class="grid">
+          <label>Label Profil
+            <input type="text" id="profile-label" placeholder="misal: Backend Developer" />
+          </label>
+          <label>Nama Lengkap
+            <input type="text" id="profile-name" placeholder="Nama Kamu" />
+          </label>
+          <label>Universitas
+            <input type="text" id="profile-university" placeholder="Universitas Kamu" />
+          </label>
+          <label>Jurusan
+            <input type="text" id="profile-major" placeholder="Ilmu Komputer" />
+          </label>
+          <label>Posisi yang Dilamar
+            <input type="text" id="profile-position" placeholder="Magang Backend Developer" />
+          </label>
+          <label>No. HP
+            <input type="text" id="profile-phone" placeholder="08123456789" />
+          </label>
+          <label>Portofolio
+            <input type="text" id="profile-portfolio" placeholder="https://portofolio-kamu.com" />
+          </label>
+          <label>GitHub
+            <input type="text" id="profile-github" placeholder="https://github.com/username" />
+          </label>
+        </div>
+        <button id="profile-save-btn" type="button">+ Tambah Profil</button>
+        <button id="profile-cancel-btn" type="button" class="secondary" style="display:none">Batal Edit</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Pengaturan Lain</h3>
+      <div class="grid">
+        <label>Jeda Antar Email (ms)
+          <input type="number" id="email-delay" placeholder="60000" min="5000" />
+        </label>
+      </div>
+      <button id="save-delay-btn" type="button">Simpan</button>
+    </div>
+  </section>
+
+  <section id="tab-template" class="tab-panel">
+    <h2>Template Email</h2>
+    <div class="card">
+      <p class="hint">Pilih template standar atau bikin custom (maks 5). Placeholder yang bisa dipakai di Subject &amp; Isi Email: <span id="placeholder-hint"></span></p>
+      <div id="templates-list" class="item-list"></div>
+      <p class="hint" id="templates-full-hint" style="display:none">Maksimal 5 template custom. Hapus salah satu dulu buat nambah yang baru.</p>
+
+      <div id="template-form-wrap">
+        <div class="grid">
+          <label>Nama Template
+            <input type="text" id="template-label" placeholder="misal: Formal, Santai, Follow-up" />
+          </label>
+          <label>Subject Email
+            <input type="text" id="template-subject" placeholder="Lamaran {{posisi}} di {{perusahaan}}" />
+          </label>
+        </div>
+        <label style="margin-top:14px">Isi Email
+          <textarea id="template-body" rows="12" placeholder="Tulis isi email di sini, pakai placeholder seperti {{nama_hrd}} dan {{perusahaan}}..."></textarea>
+        </label>
+        <button id="template-save-btn" type="button">+ Tambah Template</button>
+        <button id="template-cancel-btn" type="button" class="secondary" style="display:none">Batal Edit</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-resume" class="tab-panel">
+    <h2>Resume / CV</h2>
+    <div class="card">
+      <p class="hint">Simpan sampai 10 resume dengan label sendiri (misal "Data Analyst", "IT Security"), pilih salah satu sebagai aktif. Kalau sudah penuh, hapus salah satu dulu sebelum upload yang baru.</p>
+      <div id="resumes-list" class="item-list"></div>
+      <div id="resume-upload-area" class="inline-form">
+        <input type="text" id="resume-label" placeholder="Label (misal: Data Analyst)" />
+        <input type="file" id="resume-file" accept=".pdf,.doc,.docx" />
+        <button id="resume-upload-btn">Upload Resume</button>
+      </div>
+      <p class="hint" id="resume-full-hint" style="display:none">Maksimal 10 resume tersimpan. Hapus salah satu dulu buat upload yang baru.</p>
+    </div>
+  </section>
+
+  <section id="tab-recruiters" class="tab-panel">
+    <h2>Daftar Recruiter</h2>
+    <div class="card">
+      <table id="recruiters-table">
+        <thead><tr><th>Nama</th><th>Perusahaan</th><th>Email</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint" id="recruiters-empty">Belum ada data recruiter.</p>
+    </div>
+
+    <div class="card">
+      <h3>Tambah Recruiter</h3>
+      <form id="add-recruiter-form" class="inline-form">
+        <input type="text" name="Name" placeholder="Nama (opsional)" />
+        <input type="text" name="Company" placeholder="Perusahaan" required />
+        <input type="email" name="Email" placeholder="Email" required />
+        <button type="submit">Tambah</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Ganti Seluruh CSV</h3>
+      <p class="hint">Format kolom: <code>Name,Company,Email</code></p>
+      <input type="file" id="csv-file" accept=".csv" />
+      <button id="csv-upload-btn">Upload &amp; Ganti</button>
+    </div>
+  </section>
+
+  <section id="tab-kirim" class="tab-panel">
+    <h2>Kirim Lamaran</h2>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><span id="stat-total">0</span><label>Total</label></div>
+        <div class="stat sent"><span id="stat-sent">0</span><label>Terkirim</label></div>
+        <div class="stat failed"><span id="stat-failed">0</span><label>Gagal</label></div>
+        <div class="stat skipped"><span id="stat-skipped">0</span><label>Dilewati</label></div>
+      </div>
+      <button id="send-btn">🚀 Mulai Kirim Campaign</button>
+      <button id="reset-log-btn" class="btn-danger">🔄 Reset Status Kirim</button>
+      <p class="hint">Recruiter yang statusnya "sudah pernah dikirim" otomatis dilewati tiap Kirim Campaign lagi. Reset kalau mau kirim ulang buat testing.</p>
+      <pre id="log-area">Belum ada aktivitas.</pre>
+    </div>
+  </section>
+
+  <section id="tab-prefs" class="tab-panel">
+    <h2>Preferensi Pencarian Lowongan</h2>
+    <p class="hint">Preferensi ini dipakai oleh mode <b>Quick Access</b> di terminal (<code>node start.js</code>) untuk mencari lowongan magang yang cocok.</p>
+    <form id="prefs-form" class="card">
+      <div class="grid">
+        <label>Kata Kunci Posisi
+          <input type="text" name="keywords" placeholder="Backend Developer, Data Analyst, ..." />
+        </label>
+        <label>Lokasi
+          <input type="text" name="location" placeholder="Jakarta, Remote, ..." />
+        </label>
+        <label>Level
+          <input type="text" name="level" placeholder="Magang/Internship" />
+        </label>
+      </div>
+      <button type="submit">Simpan Preferensi</button>
+    </form>
+  </section>
+</main>
+
+<div id="toast-container"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

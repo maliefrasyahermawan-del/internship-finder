@@ -1,0 +1,18 @@
+{
+  "name": "nge-email-launcher",
+  "version": "1.0.0",
+  "description": "Nge-Email - Email Otomatis untuk Mendapatkan Intern",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node start.js"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.9.1",
+    "chalk": "^5.4.1",
+    "cli-table3": "^0.6.5",
+    "dotenv": "^17.4.0",
+    "figlet": "^1.8.0",
+    "open": "^10.1.0"
+  }
+}

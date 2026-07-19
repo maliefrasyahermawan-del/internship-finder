@@ -1,0 +1,10 @@
+node_modules
+.env
+sent-log.json
+job-prefs.json
+resume.*
+resumes/
+resumes.json
+profiles.json
+templates.json
+recruiters.csv
